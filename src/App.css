@@ -1,38 +1,358 @@
-.App {
-  text-align: center;
+/* =========================
+   GOOGLE FONT
+========================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* =========================
+   GLOBAL STYLE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+body {
+  font-family: "Poppins", sans-serif;
+  background: #020617;
+  overflow-x: hidden;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* =========================
+   APP BACKGROUND
+========================= */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  background:
+    radial-gradient(circle at top left,
+      rgba(59, 130, 246, 0.25),
+      transparent 40%),
+
+    radial-gradient(circle at bottom right,
+      rgba(168, 85, 247, 0.25),
+      transparent 40%),
+
+    linear-gradient(
+      135deg,
+      #020617,
+      #0f172a,
+      #111827
+    );
 }
 
-@keyframes App-logo-spin {
+/* =========================
+   MAIN CONTAINER
+========================= */
+.container {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+
+  padding: 28px;
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(99, 102, 241, 0.2);
+
+  animation: fadeUp 0.7s ease;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+
+  background: linear-gradient(
+    90deg,
+    #60a5fa,
+    #a855f7
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   FORM
+========================= */
+.form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+input {
+  flex: 1;
+
+  padding: 14px 16px;
+
+  border-radius: 16px;
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  background: rgba(255,255,255,0.08);
+
+  color: white;
+  font-size: 15px;
+
+  outline: none;
+
+  transition: 0.3s ease;
+}
+
+input::placeholder {
+  color: #cbd5e1;
+}
+
+input:focus {
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 0 18px rgba(139,92,246,0.35);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  padding: 12px 18px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    
+  #184ca0,
+  #481fa9
+  );
+
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.03);
+
+  box-shadow:
+    0 10px 20px rgba(124, 58, 237, 0.35);
+}
+
+/* =========================
+   FILTER BUTTONS
+========================= */
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.filters button.active {
+  background: linear-gradient(
+    135deg,
+    
+  #184ca0,
+  #481fa9
+  );
+
+  box-shadow:
+    0 6px 18px rgba(124, 58, 237, 0.35);
+}
+
+/* =========================
+   TASK ACTIONS
+========================= */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.task-count,
+.clear-btn {
+  flex: 1;
+
+  padding: 12px;
+
+  border-radius: 14px;
+
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-count {
+  background: linear-gradient(
+    135deg,
+  
+  #184ca0,
+  #481fa9
+  );
+}
+
+.clear-btn {
+  background: linear-gradient(
+    135deg,
+   
+  #184ca0,
+  #481fa9
+  );
+}
+
+/* =========================
+   TODO LIST
+========================= */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* =========================
+   TODO CARD
+========================= */
+.todo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 16px;
+
+  border-radius: 18px;
+
+  background: rgba(255,255,255,0.07);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  transition: 0.3s ease;
+}
+
+.todo:hover {
+  transform: translateY(-3px);
+
+  background: rgba(255,255,255,0.1);
+
+  box-shadow:
+    0 10px 22px rgba(0,0,0,0.28);
+}
+
+/* =========================
+   LEFT SIDE
+========================= */
+.todo-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo-left span {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* =========================
+   DONE TASK
+========================= */
+.todo.done {
+  opacity: 0.75;
+}
+
+.todo.done span {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes fadeUp {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(25px);
   }
+
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 500px) {
+
+  .container {
+    padding: 20px;
+  }
+
+  .form {
+    flex-direction: column;
+  }
+
+  .task-actions {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
   }
 }
